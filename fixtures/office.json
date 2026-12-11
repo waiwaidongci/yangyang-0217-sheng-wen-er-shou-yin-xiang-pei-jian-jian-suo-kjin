@@ -1,0 +1,101 @@
+[
+  [
+    "register-receiver",
+    {
+      "receiver": "ax40",
+      "series": "aurora",
+      "label": "Aurora AX-40"
+    }
+  ],
+  [
+    "register-receiver",
+    {
+      "receiver": "bx75",
+      "series": "beacon",
+      "label": "Beacon BX-75"
+    }
+  ],
+  [
+    "record-socket",
+    {
+      "receiver": "ax40",
+      "position": "volume",
+      "low": 100,
+      "high": 199,
+      "fitting": "d-flat",
+      "diameter": 6,
+      "depth": 12,
+      "tolerance": 0.2,
+      "bulletin": "A13"
+    }
+  ],
+  [
+    "record-socket",
+    {
+      "receiver": "bx75",
+      "position": "volume",
+      "low": 1,
+      "high": 999,
+      "fitting": "splined",
+      "diameter": 5,
+      "depth": 10,
+      "tolerance": 0.3,
+      "bulletin": "B21"
+    }
+  ],
+  [
+    "intake-part",
+    {
+      "part": "K1",
+      "family": "volume",
+      "bin": "A1",
+      "donor": "ax40",
+      "note": "donor cabinet salvaged",
+      "at": 100
+    }
+  ],
+  [
+    "intake-part",
+    {
+      "part": "K2",
+      "family": "volume",
+      "bin": "A1",
+      "note": "old loose knob",
+      "at": 100
+    }
+  ],
+  [
+    "measure-part",
+    {
+      "part": "K1",
+      "at": 101,
+      "instrument": "C4",
+      "fitting": "d-flat",
+      "diameter": 6,
+      "depth": 12,
+      "error": 0.05
+    }
+  ],
+  [
+    "measure-part",
+    {
+      "part": "K2",
+      "at": 101,
+      "instrument": "C4",
+      "diameter": 6
+    }
+  ],
+  [
+    "record-crossref",
+    {
+      "link": "LX",
+      "part": "K1",
+      "receiver": "ax40",
+      "position": "volume",
+      "low": 100,
+      "high": 150,
+      "authority": "forge",
+      "strength": 88
+    }
+  ]
+]

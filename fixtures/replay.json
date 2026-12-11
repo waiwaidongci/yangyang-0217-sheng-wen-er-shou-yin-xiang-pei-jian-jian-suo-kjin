@@ -1,0 +1,50 @@
+[
+  {
+    "command": "shortlist-parts",
+    "body": {
+      "receiver": "ax40",
+      "position": "volume",
+      "serial": 110
+    }
+  },
+  {
+    "command": "open-fit-trial",
+    "body": {
+      "receiver": "ax40",
+      "position": "volume",
+      "serial": 110,
+      "part": "K1",
+      "trial": "F7",
+      "note": "bench B"
+    },
+    "role": "operator"
+  },
+  {
+    "command": "sell-part",
+    "body": {
+      "part": "K1",
+      "expected": 1,
+      "at": 103,
+      "reason": "sold at counter"
+    },
+    "role": "admin"
+  },
+  {
+    "command": "complete-fit-trial",
+    "body": {
+      "trial": "F7",
+      "at": 105,
+      "fits": true,
+      "note": "initial visual fit"
+    },
+    "role": "operator"
+  },
+  {
+    "command": "shortlist-parts",
+    "body": {
+      "receiver": "ax40",
+      "position": "volume",
+      "serial": 110
+    }
+  }
+]

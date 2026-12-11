@@ -1,0 +1,65 @@
+"""Business commands available through HTTP and the local CLI."""
+from domain import bench, inventory, measurements, candidates, bench_trials
+
+ALL = ("viewer", "operator", "admin")
+TEAM = ("operator", "admin")
+ADMIN = ("admin",)
+
+OPERATIONS = {
+    "receiver-positions": (bench.positions, ALL),
+    "inventory-bins": (inventory.open_bins, TEAM),
+    "calibration-queue": (measurements.calibration_queue, TEAM),
+    "recall-coverage": (candidates.bulletin_summary, ALL),
+    "completed-trials": (bench_trials.services_by_day, TEAM),
+    "register-receiver": (bench.register, ADMIN),
+    "record-socket": (bench.revise, TEAM),
+    "receiver-history": (bench.history, ALL),
+    "find-socket": (bench.find, ALL),
+    "retire-receiver": (bench.retire, ADMIN),
+    "compare-serials": (bench.batch_compare, ALL),
+    "intake-part": (inventory.intake, TEAM),
+    "quarantine-part": (inventory.quarantine, ADMIN),
+    "sell-part": (inventory.sell, ADMIN),
+    "inspect-stock": (inventory.inspect, TEAM),
+    "stock-by-bin": (inventory.stock_bin, TEAM),
+    "transfer-part": (inventory.transfer, TEAM),
+    "measure-part": (measurements.observe, TEAM),
+    "invalidate-measure": (measurements.invalidate, ADMIN),
+    "measurement-log": (measurements.history, TEAM),
+    "measurement-status": (measurements.current, ALL),
+    "compare-caliper": (measurements.agreement, TEAM),
+    "record-crossref": (candidates.link, TEAM),
+    "withdraw-crossref": (candidates.unlink, ADMIN),
+    "shortlist-parts": (candidates.shortlist, ALL),
+    "explain-candidate": (candidates.explain, ALL),
+    "browse-crossref": (candidates.browse, TEAM),
+    "open-fit-trial": (bench_trials.open_trial, TEAM),
+    "complete-fit-trial": (bench_trials.complete, TEAM),
+    "read-fit-trial": (bench_trials.inspect, TEAM),
+    "review-fit-trials": (bench_trials.review, TEAM),
+    "cancel-fit-trial": (bench_trials.cancel, TEAM),
+}
+
+NO_REPLAY = frozenset({
+    "receiver-positions",
+    "inventory-bins",
+    "calibration-queue",
+    "recall-coverage",
+    "completed-trials",
+    "receiver-history",
+    "find-socket",
+    "compare-serials",
+    "inspect-stock",
+    "stock-by-bin",
+    "measurement-log",
+    "measurement-status",
+    "compare-caliper",
+    "shortlist-parts",
+    "explain-candidate",
+    "browse-crossref",
+    "open-fit-trial",
+    "complete-fit-trial",
+    "read-fit-trial",
+    "review-fit-trials",
+    "cancel-fit-trial",
+})
